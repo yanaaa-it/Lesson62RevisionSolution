@@ -26,8 +26,8 @@ int min_val(int** matrix, int n, int m) {
 	{
 		for (int j = 0; j < m; j++)
 		{
-			if (*(*(matrix + j) + i) < min) {
-				min = *(*(matrix + j) + i);
+			if (*(*(matrix + i) + j) < min) {
+				min = *(*(matrix + i) + j);
 			}
 		}
 	}
@@ -41,20 +41,22 @@ int sum_elements_of_columns_with_extreme_value(int** matrix, int n, int m) {
 	int min = min_val(matrix, n, m);
 	int max = max_val(matrix, n, m);
 	int all_sum = 0;
-	for (int i = 0; i < n; i++)
-	{
-		bool extreme = false;
-		int sum = 0;
-		for (int j = 0; j < m; j++)
-		{
-			sum += *(*(matrix + j) + i);
-			if (*(*(matrix + j) + i) ==min|| *(*(matrix + j) + i) == max) {
-				extreme = true;
+
+	for (int j = 0; j < m; j++) {
+		bool hasExtreme = false;
+		int currentColumnSum = 0;
+
+		for (int i = 0; i < n; i++) {
+			currentColumnSum += matrix[i][j];
+			if (matrix[i][j] == max || matrix[i][j] == min) {
+				hasExtreme = true;
 			}
 		}
-		all_sum += extreme ? sum : 0;
-	}
 
+		if (hasExtreme) {
+			all_sum += currentColumnSum;
+		}
+	}
 
 	return all_sum;
 }
